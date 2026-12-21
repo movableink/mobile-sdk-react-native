@@ -14,6 +14,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "!lib/typescript/example",
     "!lib/typescript/example-0.79",
     "!lib/typescript/example-0.83",
@@ -175,5 +176,8 @@
         }
       ]
     ]
+  },
+  "swiftpmConfig": {
+    "name": "RNMovableInk"
   }
 }
