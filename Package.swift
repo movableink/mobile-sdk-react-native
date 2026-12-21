@@ -40,10 +40,7 @@ let package = Package(
       ],
       path: "ios",
       sources: ["RNMovableInk.m"],
-      publicHeadersPath: "include",
-      cSettings: [
-        .define("RCT_NEW_ARCH_ENABLED", to: "1"),
-      ]
+      publicHeadersPath: "include"
     ),
   ]
 )
