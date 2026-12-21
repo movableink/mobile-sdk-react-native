@@ -43,12 +43,14 @@ example/ios/Pods
 example-0.73/ios/Pods
 example-0.79/ios/Pods
 example-0.83/ios/Pods
+example-0.89/ios/Pods
 
 # Ruby
 example/vendor/
 example-0.73/vendor/
 example-0.79/vendor/
 example-0.83/vendor/
+example-0.89/vendor/
 
 # node.js
 #
@@ -76,6 +78,7 @@ example/.yarn/install-state.gz
 example-0.73/.yarn/install-state.gz
 example-0.79/.yarn/install-state.gz
 example-0.83/.yarn/install-state.gz
+example-0.89/.yarn/install-state.gz
 
 google-services.json
 

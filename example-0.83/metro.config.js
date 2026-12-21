@@ -15,6 +15,7 @@ const config = {
       /example\/node_modules\/.*/,
       /example-0\.73\/node_modules\/.*/,
       /example-0\.79\/node_modules\/.*/,
+      /example-0\.89\/node_modules\/.*/,
     ],
     extraNodeModules: {
       '@movable/react-native-sdk': path.resolve(__dirname, '../src'),
