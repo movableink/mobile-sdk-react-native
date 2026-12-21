@@ -1,4 +1,7 @@
 import UIKit
+#if canImport(RNNotifications)
+import RNNotifications
+#endif
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {

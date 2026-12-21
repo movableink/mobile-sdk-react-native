@@ -26,7 +26,7 @@ let package = Package(
         .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
         .product(name: "ReactAppHeaders", package: "React-GeneratedCode"),
       ],
-      path: "ios",
+      path: ".",
       sources: ["RNMovableInk.swift"]
     ),
     .target(
@@ -38,7 +38,7 @@ let package = Package(
         .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"),
         .product(name: "ReactAppHeaders", package: "React-GeneratedCode"),
       ],
-      path: "ios",
+      path: ".",
       sources: ["RNMovableInk.m"],
       publicHeadersPath: "include"
     ),

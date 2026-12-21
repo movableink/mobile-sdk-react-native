@@ -14,7 +14,6 @@
     "ios",
     "cpp",
     "*.podspec",
-    "Package.swift",
     "!lib/typescript/example",
     "!lib/typescript/example-0.79",
     "!lib/typescript/example-0.83",
@@ -41,7 +40,7 @@
     "example89": "yarn --cwd example-0.89",
     "bootstrap79": "yarn example79 && yarn install && yarn example79 pods",
     "bootstrap83": "yarn example83 && yarn install && yarn example83 pods",
-    "bootstrap89": "yarn example89 && yarn install && yarn example89 pods",
+    "bootstrap89": "yarn example89 && yarn install && yarn example89 spm",
     "clean": "del-cli android/build example-0.79/android/build example-0.79/android/app/build example-0.79/ios/build example-0.83/android/build example-0.83/android/app/build example-0.83/ios/build example-0.89/android/build example-0.89/android/app/build example-0.89/ios/build"
   },
   "keywords": [
