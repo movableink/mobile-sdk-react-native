@@ -1,0 +1,171 @@
+diff --git a/node_modules/react-native-notifications/Package.swift b/node_modules/react-native-notifications/Package.swift
+new file mode 100644
+index 0000000..bbb79af
+--- /dev/null
++++ b/node_modules/react-native-notifications/Package.swift
+@@ -0,0 +1,70 @@
++// swift-tools-version: 6.0
++// AUTO-SCAFFOLDED by react-native spm scaffold — safe to edit & commit via patch-package.
++// AUTO-SCAFFOLDED-VERSION: 22
++// Cache slot: 0.89.1/dual-flavor
++// Edit the contents below if needed and re-run `npx patch-package <dep-name>`
++// to persist across `npm install`. To regenerate from the podspec, remove
++// this file (or just this marker) and re-run `npx react-native spm scaffold`.
++//
++// Package references are plain relative paths, computed when this file was
++// scaffolded. They stay correct because the file is re-scaffolded per app
++// and cache slot, and any node_modules relayout reinstalls this package
++// (dropping the file) anyway.
++
++import PackageDescription
++
++let package = Package(
++    name: "RNNotifications",
++    platforms: [.iOS("15.1")],
++    products: [
++        .library(name: "RNNotifications", targets: ["RNNotifications"]),
++    ],
++    dependencies: [
++        .package(name: "ReactNative", path: "../../../../xcframeworks"),
++        .package(name: "React-GeneratedCode", path: "../../../ios"),
++    ],
++    targets: [
++        .target(
++            name: "RNNotifications",
++            dependencies: [.product(name: "ReactHeaders", package: "ReactNative"), .product(name: "ReactNativeHeaders", package: "ReactNative"), .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"), .product(name: "ReactAppHeaders", package: "React-GeneratedCode")],
++            path: ".",
++            sources: [
++                "lib/ios/RCTConvert+RNNotifications.h",
++                "lib/ios/RCTConvert+RNNotifications.m",
++                "lib/ios/RNBridgeModule.h",
++                "lib/ios/RNBridgeModule.m",
++                "lib/ios/RNCommandsHandler.h",
++                "lib/ios/RNCommandsHandler.m",
++                "lib/ios/RNEventEmitter.h",
++                "lib/ios/RNEventEmitter.m",
++                "lib/ios/RNNotificationCenter.h",
++                "lib/ios/RNNotificationCenter.m",
++                "lib/ios/RNNotificationCenterListener.h",
++                "lib/ios/RNNotificationCenterListener.m",
++                "lib/ios/RNNotificationCenterMulticast.h",
++                "lib/ios/RNNotificationCenterMulticast.m",
++                "lib/ios/RNNotificationEventHandler.h",
++                "lib/ios/RNNotificationEventHandler.m",
++                "lib/ios/RNNotificationParser.h",
++                "lib/ios/RNNotificationParser.m",
++                "lib/ios/RNNotificationUtils.h",
++                "lib/ios/RNNotificationUtils.m",
++                "lib/ios/RNNotifications.h",
++                "lib/ios/RNNotifications.m",
++                "lib/ios/RNNotificationsStore.h",
++                "lib/ios/RNNotificationsStore.m",
++                "lib/ios/RNPushKit.h",
++                "lib/ios/RNPushKit.m",
++                "lib/ios/RNPushKitEventHandler.h",
++                "lib/ios/RNPushKitEventHandler.m",
++                "lib/ios/RNPushKitEventListener.h",
++                "lib/ios/RNPushKitEventListener.m",
++            ],
++            publicHeadersPath: "lib",
++            cSettings: [.headerSearchPath("lib/ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"])],
++            cxxSettings: [.headerSearchPath("lib/ios"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
++        ),
++    ],
++    cxxLanguageStandard: .cxx20
++)
+diff --git a/node_modules/react-native-notifications/lib/android/app/build.gradle b/node_modules/react-native-notifications/lib/android/app/build.gradle
+index 5ea984c..7984eb0 100644
+--- a/node_modules/react-native-notifications/lib/android/app/build.gradle
++++ b/node_modules/react-native-notifications/lib/android/app/build.gradle
+@@ -80,13 +80,17 @@ android {
+         targetCompatibility JavaVersion.VERSION_1_8
+     }
+ 
++    buildFeatures {
++        buildConfig true
++    }
++
+     dexOptions {
+         javaMaxHeapSize "4g"
+     }
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+         debug {
+             debuggable true
+diff --git a/node_modules/react-native-notifications/lib/android/app/src/main/java/com/wix/reactnativenotifications/fcm/FcmToken.java b/node_modules/react-native-notifications/lib/android/app/src/main/java/com/wix/reactnativenotifications/fcm/FcmToken.java
+index fb1aba4..075312e 100644
+--- a/node_modules/react-native-notifications/lib/android/app/src/main/java/com/wix/reactnativenotifications/fcm/FcmToken.java
++++ b/node_modules/react-native-notifications/lib/android/app/src/main/java/com/wix/reactnativenotifications/fcm/FcmToken.java
+@@ -5,10 +5,13 @@ import android.os.Bundle;
+ import android.util.Log;
+ 
+ import com.facebook.react.ReactApplication;
++import com.facebook.react.ReactHost;
+ import com.facebook.react.ReactInstanceManager;
+ import com.facebook.react.bridge.ReactContext;
+ import com.google.firebase.messaging.FirebaseMessaging;
+ import com.wix.reactnativenotifications.BuildConfig;
++import com.wix.reactnativenotifications.core.AppLifecycleFacade;
++import com.wix.reactnativenotifications.core.AppLifecycleFacadeHolder;
+ import com.wix.reactnativenotifications.core.JsIOHelper;
+ 
+ import static com.wix.reactnativenotifications.Defs.LOGTAG;
+@@ -88,11 +91,11 @@ public class FcmToken implements IFcmToken {
+     }
+ 
+     protected void sendTokenToJS() {
+-        final ReactInstanceManager instanceManager = ((ReactApplication) mAppContext).getReactNativeHost().getReactInstanceManager();
+-        ReactContext reactContext = instanceManager.getCurrentReactContext();
++        AppLifecycleFacade facade = AppLifecycleFacadeHolder.get();
++        ReactContext reactContext = facade.getRunningReactContext();
+ 
+         if (reactContext == null) {
+-            // If the react context is not available, try to get the current context from the react host (RN0.76).
++            // If the react context is not available, try to get the current context from the react host (RN0.76+).
+             reactContext = ((ReactApplication) mAppContext).getReactHost().getCurrentReactContext();
+         }
+         // Note: Cannot assume react-context exists cause this is an async dispatched service.
+diff --git a/node_modules/react-native-notifications/lib/module.modulemap b/node_modules/react-native-notifications/lib/module.modulemap
+new file mode 100644
+index 0000000..3eeb461
+--- /dev/null
++++ b/node_modules/react-native-notifications/lib/module.modulemap
+@@ -0,0 +1,4 @@
++module RNNotifications {
++  header "ios/RNNotifications.h"
++  export *
++}
+diff --git a/node_modules/react-native-notifications/react-native-spm-prefix.h b/node_modules/react-native-notifications/react-native-spm-prefix.h
+new file mode 100644
+index 0000000..af5cea0
+--- /dev/null
++++ b/node_modules/react-native-notifications/react-native-spm-prefix.h
+@@ -0,0 +1,10 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — mirrors CocoaPods' default
++// prefix header so ObjC sources that rely on an implicit Foundation/UIKit
++// import compile under SPM (which has no prefix-header mechanism). Safe to
++// delete + regenerate via `npx react-native spm scaffold`.
++#ifdef __OBJC__
++#import <Foundation/Foundation.h>
++#if __has_include(<UIKit/UIKit.h>)
++#import <UIKit/UIKit.h>
++#endif
++#endif
+diff --git a/node_modules/react-native-notifications/react-native.config.js b/node_modules/react-native-notifications/react-native.config.js
+index d246b0c..bb1e4a3 100644
+--- a/node_modules/react-native-notifications/react-native.config.js
++++ b/node_modules/react-native-notifications/react-native.config.js
+@@ -4,7 +4,7 @@ module.exports = {
+       ios: {},
+       android: {
+         sourceDir: './lib/android/app',
+-        packageInstance: 'new RNNotificationsPackage(reactNativeHost.getApplication())',
++        packageInstance: 'new RNNotificationsPackage(getApplication())',
+       }
+     },
+   },

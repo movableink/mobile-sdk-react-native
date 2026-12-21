@@ -1,4 +1,6 @@
+import Foundation
 import MovableInk
+import React
 
 @objc(RNMovableInk)
 public class RNMovableInk: NSObject {
